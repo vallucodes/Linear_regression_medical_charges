@@ -1,6 +1,6 @@
 import pandas as pd
 import numpy as np
-from sklearn import preprocessing
+import matplotlib.pyplot as plt
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
@@ -70,3 +70,24 @@ single_input = single_scaled.reshape(1, -1)
 # Predict
 predicted_charge = model.predict(single_input)
 print("\nCharges for sample datapoint:", round(predicted_charge[0], 0), "\n")
+
+# Plot
+age_range = np.linspace(non_smoker_df.age.min(), non_smoker_df.age.max(), 100)
+fixed_children = non_smoker_df.children.mean()
+
+plot_data = pd.DataFrame({
+    'age': age_range,
+    'children': fixed_children
+})
+
+plot_scaled = scaler.transform(plot_data)
+plot_predictions = model.predict(plot_scaled)
+
+plt.figure(figsize=(12, 6))
+plt.plot(age_range, plot_predictions, 'r', linewidth=2, label=f'Predictions Children={fixed_children:.1f})')
+plt.scatter(non_smoker_df.age, non_smoker_df.charges, s=10, label='Actual')
+plt.xlabel('Age')
+plt.ylabel('Charges')
+plt.legend()
+plt.title('Medical Charges vs Age, non-smokers')
+plt.show()
