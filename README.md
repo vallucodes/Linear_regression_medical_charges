@@ -108,7 +108,6 @@ cd Linear_regression_medical_charges
 python3 data_exploration.py
 
 python3 Model_non-smokers.py
-python3 Model_smokers.py
 python3 Model_smokers_non-obese.py
 python3 Model_smokers_obese.py
 ```
